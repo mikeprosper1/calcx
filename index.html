@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CALCX — Modern Calculator</title>
+
+  <!-- PWA: tells the browser this is an installable app -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- iOS: makes it look native when added to home screen on iPhone -->
+  <!-- For iOS (optional) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<!-- Standard modern meta for Android/Chrome/etc -->
+<meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CALCX">
+
+  <!-- Android: sets the browser toolbar colour to match the app -->
+  <meta name="theme-color" content="#0a0a0f" id="themeMetaColor">
+
+  <!-- App icons -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- ─── CALCULATOR CARD ─── -->
+    <div class="calc-card">
+
+      <div class="topbar">
+        <div class="brand">CALC<span>X</span></div>
+        <div class="topbar-controls">
+          <button class="icon-btn theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">
+            <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="display">
+        <div class="deg-rad-indicator" id="degRad" title="Toggle DEG/RAD">DEG</div>
+        <div class="display-expr" id="expr"></div>
+        <div class="display-main" id="display">0</div>
+      </div>
+
+      <div class="buttons">
+
+        <!-- Scientific Row -->
+        <div class="sci-row">
+          <button class="btn btn-sci" data-action="sin">sin</button>
+          <button class="btn btn-sci" data-action="cos">cos</button>
+          <button class="btn btn-sci" data-action="tan">tan</button>
+          <button class="btn btn-sci" data-action="log">log</button>
+          <button class="btn btn-sci" data-action="ln">ln</button>
+          <button class="btn btn-sci" data-action="sqrt">√</button>
+          <button class="btn btn-sci" data-action="square">x²</button>
+          <button class="btn btn-sci" data-action="pi">π</button>
+          <button class="btn btn-sci" data-action="e">e</button>
+          <button class="btn btn-sci" data-action="pow">xʸ</button>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+
+          <!-- Row 1 -->
+          <button class="btn btn-clear" data-action="clear">AC</button>
+          <button class="btn btn-op"    data-action="bracket">( )</button>
+          <button class="btn btn-op"    data-action="percent">%</button>
+          <button class="btn btn-op"    data-action="divide">÷</button>
+
+          <!-- Row 2 -->
+          <button class="btn btn-num" data-action="7">7</button>
+          <button class="btn btn-num" data-action="8">8</button>
+          <button class="btn btn-num" data-action="9">9</button>
+          <button class="btn btn-op"  data-action="multiply">×</button>
+
+          <!-- Row 3 -->
+          <button class="btn btn-num" data-action="4">4</button>
+          <button class="btn btn-num" data-action="5">5</button>
+          <button class="btn btn-num" data-action="6">6</button>
+          <button class="btn btn-op"  data-action="subtract">−</button>
+
+          <!-- Row 4 -->
+          <button class="btn btn-num" data-action="1">1</button>
+          <button class="btn btn-num" data-action="2">2</button>
+          <button class="btn btn-num" data-action="3">3</button>
+          <button class="btn btn-op"  data-action="add">+</button>
+
+          <!-- Row 5 -->
+          <button class="btn btn-clear" style="background:rgba(255,107,107,0.07);font-size:1.1rem;" data-action="backspace">⌫</button>
+          <button class="btn btn-num btn-zero" data-action="0">0</button>
+          <button class="btn btn-num" data-action="decimal">.</button>
+
+          <!-- Row 6 — equals full width -->
+          <button class="btn btn-eq" data-action="equals">=</button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── HISTORY PANEL ─── -->
+    <div class="history-panel">
+      <div class="history-header">
+        <div class="history-title">History</div>
+        <button class="clear-history-btn" id="clearHistoryBtn">Clear all</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty" id="historyEmpty">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 8v4l3 3"/>
+            <circle cx="12" cy="12" r="9"/>
+          </svg>
+          <p>Your calculations<br>will appear here</p>
+        </div>
+      </div>
+      <div class="keyboard-hint">
+        <span>Keyboard:</span>
+        <span class="kbd">0–9</span>
+        <span class="kbd">+ - * /</span>
+        <span class="kbd">Enter</span>
+        <span class="kbd">Esc</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
